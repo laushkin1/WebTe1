@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Informácie o zdrojoch menu, spracovaní údajov a použitých knižniciach projektu Obed pri FEI.">
+    <title>O projekte | Obed pri FEI</title>
+    <link rel="icon" href="docs/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/vendor/bootstrap.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Preskočiť na obsah</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Obed pri FEI - úvod">
+                <img src="docs/favicon.svg" width="38" height="38" alt="">
+                <span>obedpriFEI<span class="brand-dot">.</span></span>
+            </a>
+            <nav aria-label="Hlavná navigácia">
+                <ul class="main-nav">
+                    <li><a href="index.html">Obedové menu</a></li>
+                    <li><a href="about.html" aria-current="page">O projekte</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <section id="about" class="about-page" aria-labelledby="about-heading">
+            <p class="eyebrow">WEBTE1 · Zadanie č. 2</p>
+            <h1 id="about-heading">O projekte<span class="brand-dot">.</span></h1>
+            <p class="intro-text">Obedové menu v okolí fakulty FEI STU na jednom mieste.</p>
+            <article class="about-block">
+                <h2>Odkiaľ pochádza menu</h2>
+                <ul class="source-list">
+                    <li><a href="https://eatandmeet.sk/" target="_blank" rel="noopener noreferrer">Eat &amp; Meet ↗</a> - Staré Grunty 36. Menu je rozdelené do blokov jednotlivých dní.</li>
+                    <li><a href="http://www.freefood.sk/menu/" target="_blank" rel="noopener noreferrer">FIIT Food ↗</a> - Ilkovičova 2. Menu je vo vnorených zoznamoch.</li>
+                    <li><a href="https://www.druzbacatering.sk/jedalny-listok/" target="_blank" rel="noopener noreferrer">Družba Cantina ↗</a> - Botanická 25. Jednotlivé dni majú vlastné nadpisy a tabuľky jedál.</li>
+                </ul>
+                <p>Eat &amp; Meet a Družba uvádza bežnú cenu a cenu s ISIC; Dátum menu zobrazujeme iba vtedy, ak ho uvádza zdroj.</p>
+            </article>
+            <article class="about-block">
+                <h2>Ako stránka funguje</h2>
+                <p>Fetch API asynchrónne načíta priložené HTML súbory z priečinka docs/sources/. DOMParser vytvorí samostatný dokument a funkcia pre každú jedáleň vyberie údaje pomocou DOM selektorov. Výsledkom je spoločná štruktúra dní a jedál. Na stránku sa vkladá iba text vybraných údajov.</p>
+                <p>Spracované menu sa ukladá do localStorage osobitne pre každú jedáleň. Údaje načítané dnes sa pri ďalšom otvorení použijú bez nového čítania HTML súborov. Tlačidlo „Aktualizovať menu“ znovu načíta priložené HTML súbory; vymazanie odstráni uložené menu aplikácie.</p>
+                <p>Menu pochádza z priložených HTML kópií z 27. 10. 2026. Zobrazená ponuka zodpovedá obsahu týchto súborov. Ak sa kópiu nepodarí načítať, existujúce uložené údaje sa zobrazia s upozornením.</p>
+            </article>
+            <article class="about-block">
+                <h2>Použité knižnice a písmo</h2>
+                <p><a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap 5.3.8</a> poskytuje responzívny kontajner, tlačidlá a formulárové prvky. <a href="https://day.js.org/" target="_blank" rel="noopener noreferrer">Day.js 1.11.13</a> slúži na prácu s dátumami a časom aktualizácie. Obe knižnice sú uložené lokálne a majú licenciu MIT.</p>
+                <p>Lokálne písmo Fira Sans sa načítava pomocou @font-face. Licencia SIL Open Font License 1.1 a ďalšie informácie sú v <a href="README.md">README</a>.</p>
+                <p>Autor: Ivan Laushkin · Aplikovaná informatika, 3. ročník · Cvičenie: pondelok o 13:00.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Ivan Laushkin · WEBTE1 · 2026 <a href="https://github.com/laushkin1/WebTe1/tree/main/Z2_laushkin" target="_blank">Zdrojový kód ↗</a></p>
+        </div>
+    </footer>
+</body>
+</html>

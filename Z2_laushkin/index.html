@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Denné a týždenné obedové menu troch jedální v okolí FEI STU v Bratislave.">
+    <title>Obedové menu | Obed pri FEI</title>
+    <link rel="icon" href="docs/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/vendor/bootstrap.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/vendor/dayjs.js" defer></script>
+    <script src="js/eat-and-meet.js" defer></script>
+    <script src="js/fiitfood.js" defer></script>
+    <script src="js/druzba.js" defer></script>
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Preskočiť na obsah</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Obed pri FEI - úvod">
+                <img src="docs/favicon.svg" width="38" height="38" alt="">
+                <span>obedpriFEI<span class="brand-dot">.</span></span>
+            </a>
+            <nav aria-label="Hlavná navigácia">
+                <ul class="main-nav">
+                    <li><a href="index.html" aria-current="page">Obedové menu</a></li>
+                    <li><a href="about.html">O projekte</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <section id="menu" aria-labelledby="menu-heading">
+            <div class="intro">
+                <div>
+                    <p class="eyebrow">Bratislava</p>
+                    <h1 id="menu-heading">Kam dnes <span>na obed?</span></h1>
+                    <p class="intro-text">Obedové menu v okolí fakulty. Tri jedálne, jeden prehľad.</p>
+                </div>
+                <div class="today-box">
+                    <span class="small-label">Dnes je</span>
+                    <time id="today" datetime="2026-10-27">Utorok, 27. 10. 2026</time>
+                </div>
+            </div>
+
+            <section aria-labelledby="data-heading">
+                <h2 id="data-heading" class="visually-hidden">Načítanie údajov</h2>
+                <div class="menu-actions">
+                    <button class="btn btn-primary" id="refresh" type="button"><span aria-hidden="true">↻</span> Aktualizovať menu</button>
+                    <button class="btn btn-outline-secondary" id="clear" type="button">Vymazať uložené dáta</button>
+                </div>
+                <p class="status-line" id="status" role="status" aria-live="polite" hidden></p>
+                <p class="storage-warning" id="storage-warning" role="status" hidden></p>
+            </section>
+
+            <section class="menu-selection" aria-label="Výber menu">
+                <div class="day-buttons" role="group" aria-label="Deň v týždni">
+                    <button type="button" data-day="1" aria-pressed="false">Pondelok</button>
+                    <button type="button" data-day="2" aria-pressed="false">Utorok</button>
+                    <button type="button" data-day="3" aria-pressed="false">Streda</button>
+                    <button type="button" data-day="4" aria-pressed="false">Štvrtok</button>
+                    <button type="button" data-day="5" aria-pressed="false">Piatok</button>
+                    <button type="button" data-day="6" aria-pressed="false">Sobota</button>
+                    <button type="button" data-day="7" aria-pressed="false">Nedeľa</button>
+                    <button type="button" data-day="all" aria-pressed="false">Celý týždeň</button>
+                </div>
+                <fieldset class="restaurant-filters">
+                    <legend>Zobraziť jedálne</legend>
+                    <label><input class="form-check-input" type="checkbox" value="eat" checked> Eat &amp; Meet</label>
+                    <label><input class="form-check-input" type="checkbox" value="fiit" checked> FIIT Food</label>
+                    <label><input class="form-check-input" type="checkbox" value="druzba" checked> Družba Cantina</label>
+                </fieldset>
+            </section>
+
+            <div class="results-heading">
+                <h2 id="results-title">Denné menu</h2>
+                <span id="result-count"></span>
+            </div>
+            <div id="menus" class="menu-grid" aria-busy="false"></div>
+            <p class="menu-footnote">Ceny a dostupnosť jedál určuje prevádzka. A = alergény podľa pôvodného zdroja. Chýbajúce údaje nedopĺňame odhadom.</p>
+        </section>
+
+        <noscript><p class="notice">Na načítanie a filtrovanie menu je potrebný JavaScript. Zapnite ho v prehliadači.</p></noscript>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Ivan Laushkin · WEBTE1 · 2026 <a href="https://github.com/laushkin1/WebTe1/tree/main/Z2_laushkin" target="_blank">Zdrojový kód ↗</a></p>
+        </div>
+    </footer>
+</body>
+</html>
