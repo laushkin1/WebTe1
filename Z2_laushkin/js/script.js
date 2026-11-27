@@ -118,7 +118,7 @@ async function loadMenus(force) {
     statusElement.hidden = false;
     statusElement.replaceChildren(makeElement("span", "", "loading-dot"), document.createTextNode("Načítavam menu..."));
     renderMenus();
-    await Promise.all(restaurants.map(function (restaurant) { return loadRestaurant(restaurant, force); }));
+    await Promise.all(restaurants.map(function (restaurant) { return loadRestaurant(restaurant, force); }))
     loading = false;
     refreshButton.disabled = false;
     clearButton.disabled = false;

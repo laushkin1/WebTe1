@@ -501,10 +501,6 @@ function initializeMap() {
 
 	points.forEach(showPoint);
 
-	// form.elements.point.disabled = false;
-	// form.elements.destination.disabled = false;
-	// form.querySelector("button").disabled = false;
-
 	form.elements.point.value = "home";
 	form.elements.destination.value = "school";
 
